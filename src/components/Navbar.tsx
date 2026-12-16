@@ -18,9 +18,11 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <a href="#" className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-400 text-sm font-extrabold text-slate-950">
-            NI
-          </span>
+          <img
+            src="/logo.png"
+            alt={SITE_INFO.brand}
+            className="h-9 w-9 rounded-lg object-contain"
+          />
           <span>{SITE_INFO.brand}</span>
         </a>
 
