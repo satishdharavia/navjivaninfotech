@@ -94,7 +94,6 @@ export const PORTFOLIO_CATEGORIES: ('All' | ProjectCategory)[] = [
   'All',
   'Healthcare & Corporate',
   'E-Commerce',
-  'Real Estate',
 ];
 
 export const PROJECTS: ProjectItem[] = [

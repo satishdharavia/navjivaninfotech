@@ -23,7 +23,7 @@ export default function ProcessAndAbout() {
                 key={item.step}
                 className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 transition duration-300 hover:-translate-y-1 hover:border-indigo-500/40"
               >
-                <span className="text-3xl font-extrabold text-indigo-500/70">
+                <span className="text-3xl font-extrabold text-indigo-400">
                   {item.step}
                 </span>
                 <h3 className="mt-4 text-lg font-bold text-white">{item.title}</h3>

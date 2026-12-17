@@ -20,7 +20,7 @@ export default function Navbar() {
         <a href="#" className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
           <img
             src="/logo.png"
-            alt={SITE_INFO.brand}
+            alt=""
             className="h-9 w-9 rounded-lg object-contain"
           />
           <span>{SITE_INFO.brand}</span>

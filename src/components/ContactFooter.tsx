@@ -124,10 +124,15 @@ export default function ContactFooter() {
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-300">
+                <label
+                  htmlFor="service-needed"
+                  className="mb-1.5 block text-xs font-medium text-slate-300"
+                >
                   Service Needed
                 </label>
                 <select
+                  id="service-needed"
+                  aria-label="Service Needed"
                   value={form.service}
                   onChange={(e) => setForm({ ...form, service: e.target.value })}
                   className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none"

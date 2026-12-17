@@ -123,7 +123,7 @@ export function AboutAIBot() {
             <Cpu className="h-3.5 w-3.5" />
             Human Expertise + AI Speed
           </div>
-          <h4 className="text-lg font-bold text-white">Smart Engineering Assistant</h4>
+          <h3 className="text-lg font-bold text-white">Smart Engineering Assistant</h3>
           <p className="text-xs leading-relaxed text-slate-400">
             Combining 13.6+ years of MCA-backed full-stack architecture with OpenAI automation for faster, cleaner delivery.
           </p>
