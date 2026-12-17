@@ -14,6 +14,8 @@ export interface ProjectItem {
   role: string;
   url?: string;
   featured?: boolean;
+  webImage?: string;
+  mobileImage?: string;
 }
 
 export interface PluginItem {
@@ -104,6 +106,8 @@ export const PROJECTS: ProjectItem[] = [
     role: 'Full-Stack Web App, Responsive UI & Patient Appointment Flow',
     url: 'https://shivalikhospital.vercel.app/',
     featured: true,
+    webImage: '/screenshots/shivalik-hospital-web.png',
+    mobileImage: '/screenshots/shivalik-hospital-mobile.png',
   },
   {
     name: 'My Decorative',
@@ -112,6 +116,8 @@ export const PROJECTS: ProjectItem[] = [
     role: 'E-Commerce Storefront, Custom Theme & Speed Optimization',
     url: 'https://mydecorative.com/',
     featured: true,
+    webImage: '/screenshots/my-decorative-web.png',
+    mobileImage: '/screenshots/my-decorative-mobile.png',
   },
   {
     name: 'Sattva Magic',
@@ -120,6 +126,8 @@ export const PROJECTS: ProjectItem[] = [
     role: 'Custom Store Setup, Product Catalog & Checkout Integration',
     url: 'https://sattvamagic.com/',
     featured: true,
+    webImage: '/screenshots/sattva-magic-web.png',
+    mobileImage: '/screenshots/sattva-magic-mobile.png',
   },
   {
     name: 'Beddham',
@@ -128,6 +136,8 @@ export const PROJECTS: ProjectItem[] = [
     role: 'Modern React / Next.js Storefront & UI/UX Development',
     url: 'https://beddham.vercel.app/',
     featured: true,
+    webImage: '/screenshots/beddham-web.png',
+    mobileImage: '/screenshots/beddham-mobile.png',
   },
   {
     name: 'Harvi',
@@ -136,69 +146,20 @@ export const PROJECTS: ProjectItem[] = [
     role: 'Custom Frontend Architecture & Performance Optimization',
     url: 'https://harvi-three.vercel.app/',
     featured: true,
-  },
-  // Real Estate & Corporate (Canada)
-  {
-    name: 'Lancaster Homes',
-    category: 'Real Estate',
-    region: 'Canada',
-    role: 'Custom WordPress Theme, Interactive Floorplans & Speed Optimization',
+    webImage: '/screenshots/harvi-web.png',
+    mobileImage: '/screenshots/harvi-mobile.png',
   },
   {
-    name: 'Royal Homes',
-    category: 'Real Estate',
-    region: 'Canada',
-    role: 'Full-Stack Custom Development, ACF Architecture & API Integration',
-  },
-  {
-    name: 'Parkview Homes',
-    category: 'Real Estate',
-    region: 'Canada',
-    role: 'Custom Theme Engineering, Lead Capture & Core Web Vitals',
-  },
-  {
-    name: 'Altitude at Blue',
-    category: 'Real Estate',
-    region: 'Canada',
-    role: 'Custom Real Estate Portal, Property Listings & Performance Tuning',
-  },
-  {
-    name: 'Central Peak Residences',
-    category: 'Real Estate',
-    region: 'Canada',
-    role: 'Responsive Custom Build, Interactive Map & SEO Optimization',
-  },
-  {
-    name: 'Coolaid Studios',
+    name: 'Kundan Enterprise',
     category: 'Healthcare & Corporate',
-    region: 'Canada',
-    role: 'Custom Agency Website, Portfolio Showcase & Asset Optimization',
-  },
-  // E-Commerce (Australia & India)
-  {
-    name: 'Shop Gulab',
-    category: 'E-Commerce',
     region: 'India',
-    role: 'WooCommerce Storefront, Payment Gateway & Speed Optimization',
+    role: 'Enterprise Dashboard Web App, Responsive UI & Business Management',
+    url: 'https://kundanenterprise.vercel.app/dashboard',
+    featured: true,
+    webImage: '/screenshots/kundan-enterprise-web.png',
+    mobileImage: '/screenshots/kundan-enterprise-mobile.png',
   },
-  {
-    name: 'Gulab Oils',
-    category: 'E-Commerce',
-    region: 'India',
-    role: 'Custom E-Commerce Development, Catalog & Checkout Flow',
-  },
-  {
-    name: 'Mattress Discount',
-    category: 'E-Commerce',
-    region: 'Australia',
-    role: 'Custom Storefront, Shipping Rules & Core Web Vitals Optimization',
-  },
-  {
-    name: 'Gardening Tools Online',
-    category: 'E-Commerce',
-    region: 'Australia',
-    role: 'E-Commerce Architecture, Bulk Catalog & Database Optimization',
-  },
+
 ];
 
 export const WP_PLUGINS: PluginItem[] = [

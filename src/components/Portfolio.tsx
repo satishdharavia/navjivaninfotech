@@ -66,6 +66,43 @@ export default function Portfolio() {
               className="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition duration-300 hover:-translate-y-1.5 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10"
             >
               <div>
+                {(project.webImage || project.mobileImage) && (
+                  <div className="relative mb-5 overflow-hidden rounded-xl border border-slate-800/90 bg-slate-950/90 p-2.5 pb-3">
+                    <div className="flex items-end gap-2">
+                      {project.webImage && (
+                        <div className="relative flex-1 overflow-hidden rounded-lg border border-slate-800 bg-slate-900 shadow-lg">
+                          <div className="flex items-center gap-1 border-b border-slate-800 bg-slate-900/95 px-2 py-1">
+                            <span className="h-1.5 w-1.5 rounded-full bg-rose-500/70" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-amber-400/70" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/70" />
+                            <span className="ml-1.5 text-[9px] font-medium uppercase tracking-wider text-slate-400">
+                              Web
+                            </span>
+                          </div>
+                          <img
+                            src={project.webImage}
+                            alt={`${project.name} Web Preview`}
+                            loading="lazy"
+                            className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                          />
+                        </div>
+                      )}
+
+                      {project.mobileImage && (
+                        <div className="relative w-[26%] shrink-0 overflow-hidden rounded-xl border-2 border-slate-700/90 bg-slate-950 shadow-2xl">
+                          <div className="mx-auto my-1 h-1 w-5 rounded-full bg-slate-700" />
+                          <img
+                            src={project.mobileImage}
+                            alt={`${project.name} Mobile Preview`}
+                            loading="lazy"
+                            className="aspect-[9/17] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1 rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-medium text-indigo-300">
                     {project.featured && <Sparkles className="h-3 w-3 text-cyan-400" />}
