@@ -71,7 +71,7 @@ export default function ContactFooter() {
               href={`https://wa.me/${SITE_INFO.whatsappNumber}`}
               target="_blank"
               rel="noreferrer"
-              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500"
+              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-600"
             >
               <MessageCircle className="h-4 w-4" />
               Chat on WhatsApp
@@ -177,7 +177,7 @@ export default function ContactFooter() {
           </form>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-slate-800/80 pt-8 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-slate-800/80 pt-8 text-xs text-slate-400 sm:flex-row">
           <p>
             © {new Date().getFullYear()} {SITE_INFO.brand}. All rights reserved.
           </p>
