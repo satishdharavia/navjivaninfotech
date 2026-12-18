@@ -1,6 +1,99 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Settings, PlusCircle, CheckCircle2, Wallet, AlertTriangle } from 'lucide-react';
+import {
+  Settings,
+  PlusCircle,
+  CheckCircle2,
+  Wallet,
+  AlertTriangle,
+  Users,
+  Pencil,
+  Trash2,
+  GitFork,
+  X,
+} from 'lucide-react';
 import { apiFetch, type ProgramSettings } from '../lib/partnerApi';
+
+interface PartnerRow {
+  id: number;
+  name: string;
+  phone: string;
+  email: string | null;
+  role: 'partner' | 'admin';
+  coupon_code: string;
+  referred_by: number | null;
+  upline_name?: string | null;
+  upline_code?: string | null;
+  wallet_balance: number;
+  pending_balance: number;
+}
+
+function TreeNode({
+  partner,
+  all,
+  depth = 0,
+  onEdit,
+  onDelete,
+}: {
+  partner: PartnerRow;
+  all: PartnerRow[];
+  depth?: number;
+  onEdit: (p: PartnerRow) => void;
+  onDelete: (p: PartnerRow) => void;
+}) {
+  const children = all.filter((p) => p.referred_by === partner.id);
+  return (
+    <div className={depth > 0 ? 'ml-5 border-l border-slate-800 pl-4' : ''}>
+      <div className="my-1.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 py-2.5 text-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded bg-indigo-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-indigo-300">
+            {partner.coupon_code}
+          </span>
+          <span className="font-semibold text-white">{partner.name}</span>
+          <span className="text-slate-400">{partner.phone}</span>
+          {partner.role === 'admin' && (
+            <span className="rounded bg-cyan-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-300">
+              Admin
+            </span>
+          )}
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="text-emerald-400">
+            ₹{Number(partner.wallet_balance).toLocaleString('en-IN')}
+          </span>
+          <span className="text-amber-300">
+            (Pending ₹{Number(partner.pending_balance).toLocaleString('en-IN')})
+          </span>
+          <button
+            type="button"
+            onClick={() => onEdit(partner)}
+            className="text-slate-300 hover:text-indigo-400"
+            title="Edit Partner"
+          >
+            <Pencil className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onDelete(partner)}
+            className="text-slate-400 hover:text-rose-400"
+            title="Delete Partner"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+      {children.map((child) => (
+        <TreeNode
+          key={child.id}
+          partner={child}
+          all={all}
+          depth={depth + 1}
+          onEdit={onEdit}
+          onDelete={onDelete}
+        />
+      ))}
+    </div>
+  );
+}
 
 export default function AdminPartnerPanel() {
   const [settings, setSettings] = useState<ProgramSettings>({
@@ -12,11 +105,14 @@ export default function AdminPartnerPanel() {
     min_withdrawal: 500,
   });
   const [referrals, setReferrals] = useState<any[]>([]);
+  const [partners, setPartners] = useState<PartnerRow[]>([]);
   const [payouts, setPayouts] = useState<any[]>([]);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
   const [saving, setSaving] = useState(false);
 
+  // Referral Create / Edit state
+  const [editingRefId, setEditingRefId] = useState<number | null>(null);
   const [newRef, setNewRef] = useState({
     client_name: '',
     client_phone: '',
@@ -26,11 +122,25 @@ export default function AdminPartnerPanel() {
     is_renewal: false,
   });
 
+  // Partner Create / Edit state
+  const [editingPartnerId, setEditingPartnerId] = useState<number | null>(null);
+  const [partnerForm, setPartnerForm] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    password: '',
+    coupon_code: '',
+    role: 'partner' as 'partner' | 'admin',
+    referred_by: '',
+  });
+  const [partnerView, setPartnerView] = useState<'tree' | 'table'>('tree');
+
   const loadAll = async () => {
     try {
-      const [sRes, rRes, pRes] = await Promise.all([
+      const [sRes, rRes, ptRes, pRes] = await Promise.all([
         apiFetch<{ settings: ProgramSettings }>('/api/admin-settings'),
         apiFetch<{ referrals: any[] }>('/api/admin-referrals'),
+        apiFetch<{ partners: PartnerRow[] }>('/api/admin-partners'),
         apiFetch<{ payouts: any[] }>('/api/admin-payouts'),
       ]);
       if (sRes.settings) {
@@ -44,6 +154,7 @@ export default function AdminPartnerPanel() {
         });
       }
       setReferrals(rRes.referrals || []);
+      setPartners(ptRes.partners || []);
       setPayouts(pRes.payouts || []);
     } catch (e: any) {
       setErr(e.message);
@@ -78,27 +189,124 @@ export default function AdminPartnerPanel() {
     }
   };
 
-  const createReferral = async (e: FormEvent) => {
+  const resetPartnerForm = () => {
+    setEditingPartnerId(null);
+    setPartnerForm({
+      name: '',
+      phone: '',
+      email: '',
+      password: '',
+      coupon_code: '',
+      role: 'partner',
+      referred_by: '',
+    });
+  };
+
+  const savePartner = async (e: FormEvent) => {
     e.preventDefault();
     setMsg('');
     setErr('');
     try {
-      await apiFetch('/api/admin-referrals', {
-        method: 'POST',
-        body: JSON.stringify({
-          ...newRef,
-          project_amount: Number(newRef.project_amount),
-        }),
-      });
-      setNewRef({
-        client_name: '',
-        client_phone: '',
-        project_title: 'Website / App Project',
-        project_amount: '20000',
-        coupon_used: '',
-        is_renewal: false,
-      });
-      setMsg('Project logged & 3-level pending commissions calculated.');
+      const payload = {
+        ...partnerForm,
+        id: editingPartnerId,
+        referred_by: partnerForm.referred_by ? Number(partnerForm.referred_by) : null,
+      };
+      if (editingPartnerId) {
+        await apiFetch('/api/admin-partners', { method: 'PUT', body: JSON.stringify(payload) });
+        setMsg('Partner updated successfully.');
+      } else {
+        await apiFetch('/api/admin-partners', { method: 'POST', body: JSON.stringify(payload) });
+        setMsg('New partner created successfully.');
+      }
+      resetPartnerForm();
+      loadAll();
+    } catch (e: any) {
+      setErr(e.message);
+    }
+  };
+
+  const startEditPartner = (p: PartnerRow) => {
+    setEditingPartnerId(p.id);
+    setPartnerForm({
+      name: p.name,
+      phone: p.phone,
+      email: p.email || '',
+      password: '',
+      coupon_code: p.coupon_code,
+      role: p.role,
+      referred_by: p.referred_by ? String(p.referred_by) : '',
+    });
+  };
+
+  const deletePartner = async (p: PartnerRow) => {
+    if (!window.confirm(`Delete partner "${p.name}" (${p.coupon_code})?`)) return;
+    setMsg('');
+    setErr('');
+    try {
+      await apiFetch(`/api/admin-partners?id=${p.id}`, { method: 'DELETE' });
+      setMsg(`Partner "${p.name}" deleted.`);
+      loadAll();
+    } catch (e: any) {
+      setErr(e.message);
+    }
+  };
+
+  const resetRefForm = () => {
+    setEditingRefId(null);
+    setNewRef({
+      client_name: '',
+      client_phone: '',
+      project_title: 'Website / App Project',
+      project_amount: '20000',
+      coupon_used: '',
+      is_renewal: false,
+    });
+  };
+
+  const saveReferral = async (e: FormEvent) => {
+    e.preventDefault();
+    setMsg('');
+    setErr('');
+    try {
+      const payload = {
+        ...newRef,
+        id: editingRefId,
+        project_amount: Number(newRef.project_amount),
+      };
+      if (editingRefId) {
+        await apiFetch('/api/admin-referrals', { method: 'PUT', body: JSON.stringify(payload) });
+        setMsg('Project updated & commissions recalculated.');
+      } else {
+        await apiFetch('/api/admin-referrals', { method: 'POST', body: JSON.stringify(payload) });
+        setMsg('Project logged & 3-level pending commissions calculated.');
+      }
+      resetRefForm();
+      loadAll();
+    } catch (e: any) {
+      setErr(e.message);
+    }
+  };
+
+  const startEditReferral = (r: any) => {
+    setEditingRefId(r.id);
+    setNewRef({
+      client_name: r.client_name,
+      client_phone: r.client_phone,
+      project_title: r.project_title,
+      project_amount: String(r.project_amount),
+      coupon_used: r.coupon_used || '',
+      is_renewal: Boolean(r.is_renewal),
+    });
+  };
+
+  const deleteReferral = async (r: any) => {
+    if (!window.confirm(`Delete project "${r.project_title}" for ${r.client_name}?`)) return;
+    setMsg('');
+    setErr('');
+    try {
+      await apiFetch(`/api/admin-referrals?id=${r.id}`, { method: 'DELETE' });
+      setMsg('Project deleted & commissions reversed.');
       loadAll();
     } catch (e: any) {
       setErr(e.message);
@@ -134,6 +342,10 @@ export default function AdminPartnerPanel() {
       setErr(e.message);
     }
   };
+
+  const rootPartners = partners.filter(
+    (p) => !p.referred_by || !partners.some((parent) => parent.id === p.referred_by),
+  );
 
   return (
     <div className="space-y-8">
@@ -203,11 +415,206 @@ export default function AdminPartnerPanel() {
         </button>
       </form>
 
-      {/* Log New Client Project / Referral */}
-      <form onSubmit={createReferral} className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-        <div className="flex items-center gap-2.5">
-          <PlusCircle className="h-5 w-5 text-cyan-400" />
-          <h2 className="text-lg font-bold text-white">Add Client Project &amp; Apply Coupon</h2>
+      {/* Partners CRUD + Tree View */}
+      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <Users className="h-5 w-5 text-cyan-400" />
+            <h2 className="text-lg font-bold text-white">
+              {editingPartnerId ? 'Edit Partner' : 'Partners Management & Tree'}
+            </h2>
+          </div>
+          <div className="flex rounded-xl border border-slate-800 bg-slate-950 p-1">
+            <button
+              type="button"
+              onClick={() => setPartnerView('tree')}
+              className={`inline-flex items-center gap-1 rounded-lg px-3 py-1 text-xs font-semibold ${
+                partnerView === 'tree' ? 'bg-indigo-600 text-white' : 'text-slate-400'
+              }`}
+            >
+              <GitFork className="h-3.5 w-3.5" />
+              Tree View
+            </button>
+            <button
+              type="button"
+              onClick={() => setPartnerView('table')}
+              className={`rounded-lg px-3 py-1 text-xs font-semibold ${
+                partnerView === 'table' ? 'bg-indigo-600 text-white' : 'text-slate-400'
+              }`}
+            >
+              Table View ({partners.length})
+            </button>
+          </div>
+        </div>
+
+        <form onSubmit={savePartner} className="grid gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-4 sm:grid-cols-2 lg:grid-cols-4">
+          <input
+            type="text"
+            required
+            placeholder="Partner Name *"
+            value={partnerForm.name}
+            onChange={(e) => setPartnerForm({ ...partnerForm, name: e.target.value })}
+            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+          />
+          <input
+            type="text"
+            required
+            placeholder="Phone *"
+            value={partnerForm.phone}
+            onChange={(e) => setPartnerForm({ ...partnerForm, phone: e.target.value })}
+            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+          />
+          <input
+            type="email"
+            placeholder="Email (optional)"
+            value={partnerForm.email}
+            onChange={(e) => setPartnerForm({ ...partnerForm, email: e.target.value })}
+            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+          />
+          <input
+            type="password"
+            required={!editingPartnerId}
+            minLength={6}
+            placeholder={editingPartnerId ? 'New Password (leave blank to keep)' : 'Password (min 6 chars) *'}
+            value={partnerForm.password}
+            onChange={(e) => setPartnerForm({ ...partnerForm, password: e.target.value })}
+            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+          />
+          <input
+            type="text"
+            placeholder="Coupon Code (auto if blank)"
+            value={partnerForm.coupon_code}
+            onChange={(e) => setPartnerForm({ ...partnerForm, coupon_code: e.target.value.toUpperCase() })}
+            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm uppercase text-white"
+          />
+          <select
+            aria-label="Upline Partner"
+            value={partnerForm.referred_by}
+            onChange={(e) => setPartnerForm({ ...partnerForm, referred_by: e.target.value })}
+            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+          >
+            <option value="">Top Level (No Upline)</option>
+            {partners
+              .filter((p) => p.id !== editingPartnerId)
+              .map((p) => (
+                <option key={p.id} value={p.id}>
+                  Under: {p.name} ({p.coupon_code})
+                </option>
+              ))}
+          </select>
+          <select
+            aria-label="Partner Role"
+            value={partnerForm.role}
+            onChange={(e) => setPartnerForm({ ...partnerForm, role: e.target.value as 'partner' | 'admin' })}
+            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+          >
+            <option value="partner">Partner</option>
+            <option value="admin">Admin</option>
+          </select>
+          <div className="flex gap-2">
+            <button
+              type="submit"
+              className="flex-1 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
+            >
+              {editingPartnerId ? 'Update Partner' : 'Add Partner'}
+            </button>
+            {editingPartnerId && (
+              <button
+                type="button"
+                onClick={resetPartnerForm}
+                className="inline-flex items-center rounded-lg border border-slate-700 px-3 py-2 text-xs text-slate-300 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+        </form>
+
+        {partnerView === 'tree' ? (
+          <div>
+            {rootPartners.map((root) => (
+              <TreeNode
+                key={root.id}
+                partner={root}
+                all={partners}
+                onEdit={startEditPartner}
+                onDelete={deletePartner}
+              />
+            ))}
+            {partners.length === 0 && (
+              <p className="py-4 text-center text-xs text-slate-500">No partners yet.</p>
+            )}
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs text-slate-300">
+              <thead className="border-b border-slate-800 text-slate-400">
+                <tr>
+                  <th className="py-2 pr-4">Name / Phone</th>
+                  <th className="py-2 pr-4">Coupon</th>
+                  <th className="py-2 pr-4">Upline (Tree)</th>
+                  <th className="py-2 pr-4">Wallet</th>
+                  <th className="py-2">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/70">
+                {partners.map((p) => (
+                  <tr key={p.id}>
+                    <td className="py-2.5 pr-4">
+                      <div className="font-semibold text-white">{p.name}</div>
+                      <div className="text-slate-400">{p.phone}</div>
+                    </td>
+                    <td className="py-2.5 pr-4 font-mono text-indigo-300">{p.coupon_code}</td>
+                    <td className="py-2.5 pr-4">
+                      {p.upline_name ? `${p.upline_name} (${p.upline_code})` : 'Top Level'}
+                    </td>
+                    <td className="py-2.5 pr-4 text-emerald-400">
+                      ₹{Number(p.wallet_balance).toLocaleString('en-IN')}
+                    </td>
+                    <td className="py-2.5">
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => startEditPartner(p)}
+                          className="rounded border border-slate-700 px-2 py-1 text-slate-300 hover:text-white"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => deletePartner(p)}
+                          className="rounded border border-rose-500/40 px-2 py-1 text-rose-300 hover:bg-rose-500/10"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      {/* Add / Edit Client Project / Referral */}
+      <form onSubmit={saveReferral} className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+        <div className="flex items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2.5">
+            <PlusCircle className="h-5 w-5 text-cyan-400" />
+            <h2 className="text-lg font-bold text-white">
+              {editingRefId ? 'Edit Client Project' : 'Add Client Project & Apply Coupon'}
+            </h2>
+          </div>
+          {editingRefId && (
+            <button
+              type="button"
+              onClick={resetRefForm}
+              className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-white"
+            >
+              <X className="h-4 w-4" /> Cancel Edit
+            </button>
+          )}
         </div>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -267,7 +674,7 @@ export default function AdminPartnerPanel() {
             type="submit"
             className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-600"
           >
-            Create Project &amp; Calculate Commissions
+            {editingRefId ? 'Update Project' : 'Create Project & Calculate Commissions'}
           </button>
         </div>
       </form>
@@ -284,7 +691,7 @@ export default function AdminPartnerPanel() {
                 <th className="py-2 pr-4">Coupon</th>
                 <th className="py-2 pr-4">Final Bill</th>
                 <th className="py-2 pr-4">Status</th>
-                <th className="py-2">Action</th>
+                <th className="py-2">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/70">
@@ -296,7 +703,7 @@ export default function AdminPartnerPanel() {
                   </td>
                   <td className="py-3 pr-4">
                     {r.project_title}
-                    {r.is_renewal && (
+                    {Boolean(r.is_renewal) && (
                       <span className="ml-1.5 rounded bg-cyan-500/15 px-1.5 py-0.5 text-[10px] text-cyan-300">
                         Renewal
                       </span>
@@ -321,16 +728,34 @@ export default function AdminPartnerPanel() {
                     </span>
                   </td>
                   <td className="py-3">
-                    {r.payment_status === 'pending' && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      {r.payment_status === 'pending' && (
+                        <button
+                          type="button"
+                          onClick={() => markPaid(r.id)}
+                          className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-600"
+                        >
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          Mark Paid
+                        </button>
+                      )}
                       <button
                         type="button"
-                        onClick={() => markPaid(r.id)}
-                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-600"
+                        onClick={() => startEditReferral(r)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1 text-xs text-slate-300 hover:text-white"
                       >
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        Mark Paid
+                        <Pencil className="h-3 w-3" />
+                        Edit
                       </button>
-                    )}
+                      <button
+                        type="button"
+                        onClick={() => deleteReferral(r)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-rose-500/40 px-2.5 py-1 text-xs text-rose-300 hover:bg-rose-500/10"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                        Delete
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
