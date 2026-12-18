@@ -6,12 +6,12 @@ const NAV_LINKS = [
   { label: 'Services', href: '#services' },
   { label: 'Portfolio', href: '#portfolio' },
   { label: 'Plugins', href: '#opensource' },
-  { label: 'Tech Stack', href: '#tech-stack' },
+  { label: 'Partner Program', href: '#partner-program' },
   { label: 'Process', href: '#process' },
   { label: 'About', href: '#about' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onNavigate }: { onNavigate?: (path: string) => void }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -48,6 +48,13 @@ export default function Navbar() {
             <MessageCircle className="h-4 w-4" />
             WhatsApp
           </a>
+          <button
+            type="button"
+            onClick={() => onNavigate?.('/partner')}
+            className="rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-3.5 py-2 text-xs font-semibold text-indigo-300 transition hover:bg-indigo-500/20"
+          >
+            Partner Login
+          </button>
           <a
             href="#contact"
             className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500"
@@ -79,6 +86,16 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                onNavigate?.('/partner');
+              }}
+              className="rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-4 py-2.5 text-center text-sm font-semibold text-indigo-300"
+            >
+              Partner Login
+            </button>
             <a
               href="#contact"
               onClick={() => setOpen(false)}
