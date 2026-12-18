@@ -53,12 +53,21 @@ export default async function handler(req: any, res: any) {
         [user.id],
       );
 
+      const [myProjects] = await db.query<any[]>(
+        `SELECT id, project_title, project_amount, discount_amount, final_amount, coupon_used, payment_status, created_at
+         FROM referrals
+         WHERE client_phone = ?
+         ORDER BY created_at DESC`,
+        [user.phone],
+      );
+
       return json(res, 200, {
         user,
         settings,
         network: { level1: l1Rows, level2: l2Rows, level3: l3Rows },
         commissions: commRows,
         payouts: payoutRows,
+        myProjects,
       });
     }
 

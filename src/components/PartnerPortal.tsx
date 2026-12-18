@@ -9,6 +9,8 @@ import {
   Clock,
   LogOut,
   ShieldCheck,
+  Loader2,
+  FolderKanban,
 } from 'lucide-react';
 import { apiFetch, getToken, setToken, type ProgramSettings } from '../lib/partnerApi';
 import AdminPartnerPanel from './AdminPartnerPanel';
@@ -22,6 +24,8 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [tab, setTab] = useState<'partner' | 'admin'>(initialTab);
   const [loading, setLoading] = useState(Boolean(getToken()));
+  const [authSubmitting, setAuthSubmitting] = useState(false);
+  const [payoutSubmitting, setPayoutSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [copied, setCopied] = useState(false);
@@ -32,6 +36,7 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
     network: { level1: any[]; level2: any[]; level3: any[] };
     commissions: any[];
     payouts: any[];
+    myProjects?: any[];
   } | null>(null);
 
   const [authForm, setAuthForm] = useState({
@@ -86,6 +91,7 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
   const handleAuth = async (e: FormEvent) => {
     e.preventDefault();
     setError('');
+    setAuthSubmitting(true);
     try {
       const res = await apiFetch<{ token: string }>(`/api/auth?action=${authMode}`, {
         method: 'POST',
@@ -99,6 +105,8 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
       await loadDashboard();
     } catch (err: any) {
       setError(err.message);
+    } finally {
+      setAuthSubmitting(false);
     }
   };
 
@@ -106,6 +114,7 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
     e.preventDefault();
     setError('');
     setNotice('');
+    setPayoutSubmitting(true);
     try {
       await apiFetch('/api/partner', {
         method: 'POST',
@@ -119,6 +128,8 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
       await loadDashboard();
     } catch (err: any) {
       setError(err.message);
+    } finally {
+      setPayoutSubmitting(false);
     }
   };
 
@@ -230,9 +241,15 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500"
+              disabled={authSubmitting}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-60"
             >
-              {authMode === 'login' ? 'Sign In' : 'Create Partner Account'}
+              {authSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
+              {authSubmitting
+                ? 'Please wait...'
+                : authMode === 'login'
+                  ? 'Sign In'
+                  : 'Create Partner Account'}
             </button>
           </form>
         </div>
@@ -240,7 +257,7 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
     );
   }
 
-  const { user, settings, network, commissions, payouts } = data;
+  const { user, settings, network, commissions, payouts, myProjects = [] } = data;
   const shareText = `નમસ્તે! Navjivan Infotech (Website, E-Commerce & Mobile App Development) પર મારો રેફરલ કુપન કોડ *${user.coupon_code}* વાપરો અને સીધું *${settings.discount_pct}% ડિસ્કાઉન્ટ* મેળવો!\n\nસંપર્ક: ${window.location.origin}`;
   const waShareUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
@@ -457,9 +474,11 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                 />
                 <button
                   type="submit"
-                  className="w-full rounded-xl bg-emerald-700 py-2.5 text-sm font-semibold text-white hover:bg-emerald-600"
+                  disabled={payoutSubmitting}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 py-2.5 text-sm font-semibold text-white hover:bg-emerald-600 disabled:opacity-60"
                 >
-                  Submit Payout Request
+                  {payoutSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
+                  {payoutSubmitting ? 'Submitting...' : 'Submit Payout Request'}
                 </button>
               </div>
 
@@ -477,6 +496,61 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                 </div>
               )}
             </form>
+          </div>
+
+          {/* My Assigned Projects */}
+          <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+            <div className="flex items-center gap-2">
+              <FolderKanban className="h-5 w-5 text-indigo-400" />
+              <h2 className="text-base font-bold text-white">My Projects</h2>
+            </div>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead className="border-b border-slate-800 text-slate-400">
+                  <tr>
+                    <th className="py-2 pr-4">Project</th>
+                    <th className="py-2 pr-4">Total</th>
+                    <th className="py-2 pr-4">Discount</th>
+                    <th className="py-2 pr-4">Final Bill</th>
+                    <th className="py-2">Payment Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/70">
+                  {myProjects.map((proj) => (
+                    <tr key={proj.id}>
+                      <td className="py-2.5 pr-4 font-semibold text-white">{proj.project_title}</td>
+                      <td className="py-2.5 pr-4">₹{Number(proj.project_amount).toLocaleString('en-IN')}</td>
+                      <td className="py-2.5 pr-4 text-cyan-400">
+                        {Number(proj.discount_amount) > 0
+                          ? `-₹${Number(proj.discount_amount).toLocaleString('en-IN')}`
+                          : '—'}
+                      </td>
+                      <td className="py-2.5 pr-4 font-semibold text-emerald-400">
+                        ₹{Number(proj.final_amount).toLocaleString('en-IN')}
+                      </td>
+                      <td className="py-2.5">
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                            proj.payment_status === 'paid'
+                              ? 'bg-emerald-500/15 text-emerald-300'
+                              : 'bg-amber-500/15 text-amber-300'
+                          }`}
+                        >
+                          {proj.payment_status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                  {myProjects.length === 0 && (
+                    <tr>
+                      <td colSpan={5} className="py-6 text-center text-slate-500">
+                        No projects assigned to your phone number yet.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           {/* Commission History */}

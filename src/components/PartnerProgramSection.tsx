@@ -81,10 +81,10 @@ export default function PartnerProgramSection({ onNavigate }: Props) {
               <Percent className="h-6 w-6" />
             </div>
             <h3 className="mt-4 text-lg font-bold text-white">
-              {settings.renewal_pct}% Annual Renewal Income
+              Easy Wallet Withdrawals
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              Earn {settings.renewal_pct}% on yearly hosting, domain, &amp; AMC renewals. Withdraw anytime above ₹{settings.min_withdrawal}.
+              Track pending &amp; approved commissions in real time. Withdraw directly to UPI or bank once you reach ₹{settings.min_withdrawal}.
             </p>
           </div>
         </div>

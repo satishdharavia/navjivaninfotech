@@ -10,6 +10,7 @@ import {
   Trash2,
   GitFork,
   X,
+  Loader2,
 } from 'lucide-react';
 import { apiFetch, type ProgramSettings } from '../lib/partnerApi';
 
@@ -110,6 +111,9 @@ export default function AdminPartnerPanel() {
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
   const [saving, setSaving] = useState(false);
+  const [savingPartner, setSavingPartner] = useState(false);
+  const [savingRef, setSavingRef] = useState(false);
+  const [busyId, setBusyId] = useState<string | null>(null);
 
   // Referral Create / Edit state
   const [editingRefId, setEditingRefId] = useState<number | null>(null);
@@ -204,6 +208,7 @@ export default function AdminPartnerPanel() {
 
   const savePartner = async (e: FormEvent) => {
     e.preventDefault();
+    setSavingPartner(true);
     setMsg('');
     setErr('');
     try {
@@ -220,9 +225,11 @@ export default function AdminPartnerPanel() {
         setMsg('New partner created successfully.');
       }
       resetPartnerForm();
-      loadAll();
+      await loadAll();
     } catch (e: any) {
       setErr(e.message);
+    } finally {
+      setSavingPartner(false);
     }
   };
 
@@ -266,6 +273,7 @@ export default function AdminPartnerPanel() {
 
   const saveReferral = async (e: FormEvent) => {
     e.preventDefault();
+    setSavingRef(true);
     setMsg('');
     setErr('');
     try {
@@ -282,9 +290,11 @@ export default function AdminPartnerPanel() {
         setMsg('Project logged & 3-level pending commissions calculated.');
       }
       resetRefForm();
-      loadAll();
+      await loadAll();
     } catch (e: any) {
       setErr(e.message);
+    } finally {
+      setSavingRef(false);
     }
   };
 
@@ -314,6 +324,7 @@ export default function AdminPartnerPanel() {
   };
 
   const markPaid = async (id: number) => {
+    setBusyId(`paid-${id}`);
     setMsg('');
     setErr('');
     try {
@@ -322,13 +333,16 @@ export default function AdminPartnerPanel() {
         body: JSON.stringify({ id }),
       });
       setMsg('Payment marked paid & commissions moved to partner wallets.');
-      loadAll();
+      await loadAll();
     } catch (e: any) {
       setErr(e.message);
+    } finally {
+      setBusyId(null);
     }
   };
 
   const updatePayout = async (id: number, status: 'paid' | 'rejected') => {
+    setBusyId(`payout-${id}`);
     setMsg('');
     setErr('');
     try {
@@ -337,9 +351,11 @@ export default function AdminPartnerPanel() {
         body: JSON.stringify({ id, status }),
       });
       setMsg(`Payout #${id} marked as ${status}.`);
-      loadAll();
+      await loadAll();
     } catch (e: any) {
       setErr(e.message);
+    } finally {
+      setBusyId(null);
     }
   };
 
@@ -379,13 +395,12 @@ export default function AdminPartnerPanel() {
           </span>
         </div>
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-5 grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {[
             { key: 'discount_pct', label: 'Client Discount (%)' },
             { key: 'level1_pct', label: 'Level 1 Direct (%)' },
             { key: 'level2_pct', label: 'Level 2 Indirect (%)' },
             { key: 'level3_pct', label: 'Level 3 Top (%)' },
-            { key: 'renewal_pct', label: 'Renewal / AMC (%)' },
             { key: 'min_withdrawal', label: 'Min Payout (₹)' },
           ].map((f) => (
             <div key={f.key}>
@@ -409,8 +424,9 @@ export default function AdminPartnerPanel() {
         <button
           type="submit"
           disabled={saving}
-          className="mt-5 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-60"
+          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-60"
         >
+          {saving && <Loader2 className="h-4 w-4 animate-spin" />}
           {saving ? 'Saving...' : 'Save Percentage Settings'}
         </button>
       </form>
@@ -514,9 +530,15 @@ export default function AdminPartnerPanel() {
           <div className="flex gap-2">
             <button
               type="submit"
-              className="flex-1 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
+              disabled={savingPartner}
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-60"
             >
-              {editingPartnerId ? 'Update Partner' : 'Add Partner'}
+              {savingPartner && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+              {savingPartner
+                ? 'Saving...'
+                : editingPartnerId
+                  ? 'Update Partner'
+                  : 'Add Partner'}
             </button>
             {editingPartnerId && (
               <button
@@ -617,7 +639,36 @@ export default function AdminPartnerPanel() {
           )}
         </div>
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-4">
+          <label htmlFor="select-client-partner" className="mb-1.5 block text-xs font-medium text-slate-300">
+            Select Registered Client / Partner (Auto-fills Name, Phone &amp; Upline Coupon)
+          </label>
+          <select
+            id="select-client-partner"
+            value=""
+            onChange={(e) => {
+              const chosen = partners.find((p) => String(p.id) === e.target.value);
+              if (chosen) {
+                setNewRef((prev) => ({
+                  ...prev,
+                  client_name: chosen.name,
+                  client_phone: chosen.phone,
+                  coupon_used: chosen.upline_code || prev.coupon_used,
+                }));
+              }
+            }}
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white sm:max-w-md"
+          >
+            <option value="">-- Choose Client from Partners List (or type below) --</option>
+            {partners.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name} ({p.phone}){p.upline_code ? ` — Referred by ${p.upline_code}` : ''}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <input
             type="text"
             required
@@ -651,30 +702,33 @@ export default function AdminPartnerPanel() {
             onChange={(e) => setNewRef({ ...newRef, project_amount: e.target.value })}
             className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
           />
-          <input
-            type="text"
-            placeholder="Coupon Code (optional)"
+          <select
+            aria-label="Coupon Code"
             value={newRef.coupon_used}
-            onChange={(e) => setNewRef({ ...newRef, coupon_used: e.target.value.toUpperCase() })}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm uppercase text-white"
-          />
+            onChange={(e) => setNewRef({ ...newRef, coupon_used: e.target.value })}
+            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+          >
+            <option value="">No Coupon Code</option>
+            {partners.map((p) => (
+              <option key={p.id} value={p.coupon_code}>
+                {p.coupon_code} ({p.name})
+              </option>
+            ))}
+          </select>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-          <label className="inline-flex items-center gap-2 text-xs text-slate-300">
-            <input
-              type="checkbox"
-              checked={newRef.is_renewal}
-              onChange={(e) => setNewRef({ ...newRef, is_renewal: e.target.checked })}
-              className="rounded border-slate-700 bg-slate-950"
-            />
-            This is a Hosting / AMC Renewal ({settings.renewal_pct}% commission, no new-client discount)
-          </label>
+        <div className="mt-4 flex justify-end">
           <button
             type="submit"
-            className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-600"
+            disabled={savingRef}
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-600 disabled:opacity-60"
           >
-            {editingRefId ? 'Update Project' : 'Create Project & Calculate Commissions'}
+            {savingRef && <Loader2 className="h-4 w-4 animate-spin" />}
+            {savingRef
+              ? 'Processing...'
+              : editingRefId
+                ? 'Update Project'
+                : 'Create Project & Calculate Commissions'}
           </button>
         </div>
       </form>
@@ -732,10 +786,15 @@ export default function AdminPartnerPanel() {
                       {r.payment_status === 'pending' && (
                         <button
                           type="button"
+                          disabled={busyId === `paid-${r.id}`}
                           onClick={() => markPaid(r.id)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-600"
+                          className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-600 disabled:opacity-60"
                         >
-                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          {busyId === `paid-${r.id}` ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <CheckCircle2 className="h-3.5 w-3.5" />
+                          )}
                           Mark Paid
                         </button>
                       )}
