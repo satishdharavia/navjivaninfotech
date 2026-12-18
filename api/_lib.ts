@@ -5,9 +5,8 @@ let pool: Pool | null = null;
 
 export function getPool(): Pool {
   if (!pool) {
-    const rawUri = process.env.DATABASE_URL;
-    if (rawUri) {
-      const uri = rawUri.replace(/\/sys(\?|$)/, '/test$1');
+    const uri = process.env.DATABASE_URL;
+    if (uri) {
       pool = mysql.createPool({
         uri,
         ssl: uri.includes('localhost') || uri.includes('127.0.0.1') ? undefined : { minVersion: 'TLSv1.2', rejectUnauthorized: true },
@@ -15,8 +14,7 @@ export function getPool(): Pool {
         connectionLimit: 5,
       });
     } else if (process.env.DB_HOST || process.env.TIDB_HOST) {
-      const rawDb = process.env.DB_NAME || process.env.TIDB_DATABASE || process.env.DATABASE || 'test';
-      const database = rawDb === 'sys' ? 'test' : rawDb;
+      const database = process.env.DB_NAME || process.env.TIDB_DATABASE || process.env.DATABASE || 'navjivaninfotech';
       pool = mysql.createPool({
         host: process.env.DB_HOST || process.env.TIDB_HOST,
         port: Number(process.env.DB_PORT || process.env.TIDB_PORT || 4000),
