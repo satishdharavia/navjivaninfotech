@@ -158,6 +158,16 @@ export const PROJECTS: ProjectItem[] = [
     webImage: '/screenshots/kundan-enterprise-web.png',
     mobileImage: '/screenshots/kundan-enterprise-mobile.png',
   },
+  {
+    name: 'MasterOP',
+    category: 'Healthcare & Corporate',
+    region: 'India',
+    role: 'Modern Full-Stack Web Application, Responsive UI & Fast Deployment',
+    url: 'https://masterop-gules.vercel.app/',
+    featured: true,
+    webImage: '/screenshots/masterop-web.png',
+    mobileImage: '/screenshots/masterop-mobile.png',
+  },
 
 ];
 
