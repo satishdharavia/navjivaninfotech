@@ -36,7 +36,7 @@ export default function ContactFooter() {
         <div className="grid gap-12 lg:grid-cols-5">
           {/* Direct Contact Info */}
           <div className="lg:col-span-2">
-            <p className="text-xs font-semibold uppercase tracking-widest text-indigo-400">
+            <p className="text-xs font-semibold uppercase tracking-widest text-cyan-400">
               Contact Us
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
@@ -48,21 +48,21 @@ export default function ContactFooter() {
 
             <div className="mt-8 space-y-4 text-sm text-slate-300">
               <div className="flex items-center gap-3">
-                <MapPin className="h-5 w-5 text-indigo-400" />
+                <MapPin className="h-5 w-5 text-cyan-400" />
                 <span>{SITE_INFO.location}</span>
               </div>
               <a
                 href={`tel:${SITE_INFO.phone}`}
                 className="flex items-center gap-3 transition hover:text-white"
               >
-                <Phone className="h-5 w-5 text-indigo-400" />
+                <Phone className="h-5 w-5 text-cyan-400" />
                 <span>{SITE_INFO.phone}</span>
               </a>
               <a
                 href={`mailto:${SITE_INFO.email}`}
                 className="flex items-center gap-3 transition hover:text-white"
               >
-                <Mail className="h-5 w-5 text-indigo-400" />
+                <Mail className="h-5 w-5 text-cyan-400" />
                 <span>{SITE_INFO.email}</span>
               </a>
             </div>
@@ -94,7 +94,7 @@ export default function ContactFooter() {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Your name"
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -107,7 +107,7 @@ export default function ContactFooter() {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="you@company.com"
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -120,7 +120,7 @@ export default function ContactFooter() {
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="+91 94277 71464"
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -135,7 +135,7 @@ export default function ContactFooter() {
                   aria-label="Service Needed"
                   value={form.service}
                   onChange={(e) => setForm({ ...form, service: e.target.value })}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-cyan-500 focus:outline-none"
                 >
                   {SERVICE_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -156,14 +156,14 @@ export default function ContactFooter() {
                 value={form.details}
                 onChange={(e) => setForm({ ...form, details: e.target.value })}
                 placeholder="Tell us about your website, app, e-commerce store, or speed optimization goals..."
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
               />
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500"
+                className="inline-flex items-center gap-2 rounded-xl bg-sky-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-sky-600"
               >
                 <Send className="h-4 w-4" />
                 Send Inquiry via WhatsApp
@@ -179,9 +179,9 @@ export default function ContactFooter() {
 
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-slate-800/80 pt-8 text-xs text-slate-400 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {SITE_INFO.brand}. All rights reserved.
+            Â© {new Date().getFullYear()} {SITE_INFO.brand}. All rights reserved.
           </p>
-          <p>Ahmedabad, India • Full-Stack, AI &amp; E-Commerce Engineering</p>
+          <p>Ahmedabad, India â€¢ Full-Stack, AI &amp; E-Commerce Engineering</p>
         </div>
       </div>
     </footer>

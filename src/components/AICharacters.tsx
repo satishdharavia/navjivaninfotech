@@ -4,7 +4,7 @@ export function HeroAICharacter() {
   return (
     <div className="relative mx-auto flex w-full max-w-md items-center justify-center py-6">
       {/* Ambient radial glow */}
-      <div className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-tr from-indigo-600/25 via-cyan-500/15 to-purple-600/20 blur-3xl" />
+      <div className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-600/25 via-cyan-500/15 to-purple-600/20 blur-3xl" />
 
       {/* Main SVG AI Engineer Mascot */}
       <div className="animate-float relative z-10 w-72 sm:w-80">
@@ -76,7 +76,7 @@ export function HeroAICharacter() {
       </div>
 
       {/* Floating Interactive Badges */}
-      <div className="animate-float-delayed absolute top-4 left-0 z-20 flex items-center gap-2 rounded-xl border border-indigo-500/40 bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-indigo-200 shadow-lg backdrop-blur-md transition hover:scale-105">
+      <div className="animate-float-delayed absolute top-4 left-0 z-20 flex items-center gap-2 rounded-xl border border-cyan-500/40 bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-cyan-200 shadow-lg backdrop-blur-md transition hover:scale-105">
         <Sparkles className="h-4 w-4 text-cyan-400" />
         AI &amp; Automation
       </div>
@@ -87,8 +87,8 @@ export function HeroAICharacter() {
       </div>
 
       <div className="animate-float-delayed absolute bottom-2 left-4 z-20 flex items-center gap-2 rounded-xl border border-cyan-500/40 bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-cyan-200 shadow-lg backdrop-blur-md transition hover:scale-105">
-        <Globe className="h-4 w-4 text-indigo-400" />
-        CA • AU • IN Projects
+        <Globe className="h-4 w-4 text-cyan-400" />
+        CA â€¢ AU â€¢ IN Projects
       </div>
     </div>
   );
@@ -96,7 +96,7 @@ export function HeroAICharacter() {
 
 export function AboutAIBot() {
   return (
-    <div className="relative flex items-center justify-center rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950/30 p-6">
+    <div className="relative flex items-center justify-center rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-950 to-cyan-950/30 p-6">
       <div className="pointer-events-none absolute h-44 w-44 rounded-full bg-cyan-500/15 blur-3xl" />
       <div className="relative flex flex-col items-center gap-5 sm:flex-row">
         <div className="animate-float shrink-0">
@@ -119,7 +119,7 @@ export function AboutAIBot() {
         </div>
 
         <div className="space-y-3 text-center sm:text-left">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-300">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-300">
             <Cpu className="h-3.5 w-3.5" />
             Human Expertise + AI Speed
           </div>

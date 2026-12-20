@@ -51,13 +51,13 @@ export default function Navbar({ onNavigate }: { onNavigate?: (path: string) => 
           <button
             type="button"
             onClick={() => onNavigate?.('/partner')}
-            className="rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-3.5 py-2 text-xs font-semibold text-indigo-300 transition hover:bg-indigo-500/20"
+            className="rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
           >
             Partner Login
           </button>
           <a
             href="#contact"
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500"
+            className="rounded-lg bg-gradient-to-r from-sky-600 to-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:from-sky-500 hover:to-emerald-500"
           >
             Start a Project
           </a>
@@ -92,14 +92,14 @@ export default function Navbar({ onNavigate }: { onNavigate?: (path: string) => 
                 setOpen(false);
                 onNavigate?.('/partner');
               }}
-              className="rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-4 py-2.5 text-center text-sm font-semibold text-indigo-300"
+              className="rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-4 py-2.5 text-center text-sm font-semibold text-cyan-300"
             >
               Partner Login
             </button>
             <a
               href="#contact"
               onClick={() => setOpen(false)}
-              className="mt-1 rounded-lg bg-indigo-600 px-4 py-2.5 text-center text-sm font-semibold text-white"
+              className="mt-1 rounded-lg bg-gradient-to-r from-sky-600 to-emerald-600 px-4 py-2.5 text-center text-sm font-semibold text-white"
             >
               Start a Project
             </a>

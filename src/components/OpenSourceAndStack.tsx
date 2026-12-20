@@ -64,7 +64,7 @@ export default function OpenSourceAndStack() {
       {/* Section 6: Tech Stack */}
       <section id="tech-stack" className="border-b border-slate-800/70 bg-slate-900/20 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-indigo-400">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-cyan-400">
             <Cpu className="h-4 w-4" />
             Technologies We Use
           </div>
@@ -78,7 +78,7 @@ export default function OpenSourceAndStack() {
                 key={category.group}
                 className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6"
               >
-                <h3 className="text-sm font-bold uppercase tracking-wider text-indigo-300">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-cyan-300">
                   {category.group}
                 </h3>
                 <ul className="mt-4 flex flex-wrap gap-2">

@@ -17,7 +17,7 @@ export default function Portfolio() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-indigo-400">
+            <p className="text-xs font-semibold uppercase tracking-widest text-cyan-400">
               Portfolio / Work
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -41,14 +41,14 @@ export default function Portfolio() {
                   onClick={() => setActive(cat)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold transition sm:text-sm ${
                     active === cat
-                      ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/25'
+                      ? 'bg-sky-700 text-white shadow-md shadow-cyan-600/25'
                       : 'border border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700 hover:text-white'
                   }`}
                 >
                   <span>{cat}</span>
                   <span
                     className={`rounded-full px-1.5 py-0.5 text-[10px] ${
-                      active === cat ? 'bg-indigo-500 text-white' : 'bg-slate-800 text-slate-400'
+                      active === cat ? 'bg-cyan-500 text-white' : 'bg-slate-800 text-slate-400'
                     }`}
                   >
                     {count}
@@ -63,7 +63,7 @@ export default function Portfolio() {
           {filtered.map((project) => (
             <div
               key={project.name}
-              className="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition duration-300 hover:-translate-y-1.5 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10"
+              className="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition duration-300 hover:-translate-y-1.5 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10"
             >
               <div>
                 {(project.webImage || project.mobileImage) && (
@@ -104,7 +104,7 @@ export default function Portfolio() {
                 )}
 
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-medium text-indigo-300">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-medium text-cyan-300">
                     {project.featured && <Sparkles className="h-3 w-3 text-cyan-400" />}
                     {project.category}
                   </span>

@@ -175,7 +175,7 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                   setError('');
                 }}
                 className={`rounded-lg py-2 text-xs font-semibold capitalize transition ${
-                  authMode === m ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+                  authMode === m ? 'bg-sky-700 text-white' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 {m === 'login' ? 'Partner Login' : 'Join as Partner'}
@@ -242,7 +242,7 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
             <button
               type="submit"
               disabled={authSubmitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-sky-700 py-3 text-sm font-semibold text-white transition hover:bg-sky-600 disabled:opacity-60"
             >
               {authSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
               {authSubmitting
@@ -258,7 +258,7 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
   }
 
   const { user, settings, network, commissions, payouts, myProjects = [] } = data;
-  const shareText = `નમસ્તે! Navjivan Infotech (Website, E-Commerce & Mobile App Development) પર મારો રેફરલ કુપન કોડ *${user.coupon_code}* વાપરો અને સીધું *${settings.discount_pct}% ડિસ્કાઉન્ટ* મેળવો!\n\nસંપર્ક: ${window.location.origin}`;
+  const shareText = `àª¨àª®àª¸à«àª¤à«‡! Navjivan Infotech (Website, E-Commerce & Mobile App Development) àªªàª° àª®àª¾àª°à«‹ àª°à«‡àª«àª°àª² àª•à«àªªàª¨ àª•à«‹àª¡ *${user.coupon_code}* àªµàª¾àªªàª°à«‹ àª…àª¨à«‡ àª¸à«€àª§à«àª‚ *${settings.discount_pct}% àª¡àª¿àª¸à«àª•àª¾àª‰àª¨à«àªŸ* àª®à«‡àª³àªµà«‹!\n\nàª¸àª‚àªªàª°à«àª•: ${window.location.origin}`;
   const waShareUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
   const copyCode = () => {
@@ -293,7 +293,7 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                 type="button"
                 onClick={() => setTab('partner')}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                  tab === 'partner' ? 'bg-indigo-600 text-white' : 'text-slate-300'
+                  tab === 'partner' ? 'bg-sky-700 text-white' : 'text-slate-300'
                 }`}
               >
                 Partner View
@@ -302,7 +302,7 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                 type="button"
                 onClick={() => setTab('admin')}
                 className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                  tab === 'admin' ? 'bg-indigo-600 text-white' : 'text-slate-300'
+                  tab === 'admin' ? 'bg-sky-700 text-white' : 'text-slate-300'
                 }`}
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
@@ -340,12 +340,12 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
 
           {/* Coupon + Wallet Stats */}
           <div className="grid gap-5 lg:grid-cols-4">
-            <div className="rounded-2xl border border-indigo-500/40 bg-indigo-500/10 p-5 lg:col-span-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
+            <div className="rounded-2xl border border-cyan-500/40 bg-cyan-500/10 p-5 lg:col-span-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
                 Your Unique Coupon Code ({settings.discount_pct}% Client Discount)
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-3">
-                <span className="rounded-xl border border-indigo-400/40 bg-slate-950 px-4 py-2 font-mono text-xl font-bold tracking-wider text-white">
+                <span className="rounded-xl border border-cyan-400/40 bg-slate-950 px-4 py-2 font-mono text-xl font-bold tracking-wider text-white">
                   {user.coupon_code}
                 </span>
                 <button
@@ -374,9 +374,9 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                 Approved Wallet
               </div>
               <p className="mt-2 text-2xl font-bold text-emerald-400">
-                ₹{Number(user.wallet_balance).toLocaleString('en-IN')}
+                â‚¹{Number(user.wallet_balance).toLocaleString('en-IN')}
               </p>
-              <p className="mt-1 text-[11px] text-slate-400">Min payout: ₹{settings.min_withdrawal}</p>
+              <p className="mt-1 text-[11px] text-slate-400">Min payout: â‚¹{settings.min_withdrawal}</p>
             </div>
 
             <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
@@ -385,7 +385,7 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                 Pending Balance
               </div>
               <p className="mt-2 text-2xl font-bold text-amber-300">
-                ₹{Number(user.pending_balance).toLocaleString('en-IN')}
+                â‚¹{Number(user.pending_balance).toLocaleString('en-IN')}
               </p>
               <p className="mt-1 text-[11px] text-slate-400">Approved after 100% client payment</p>
             </div>
@@ -420,11 +420,11 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                         onClick={() => setTreeLevel(lvl)}
                         className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
                           treeLevel === lvl
-                            ? 'bg-indigo-600 text-white'
+                            ? 'bg-sky-700 text-white'
                             : 'bg-slate-950 text-slate-400 hover:text-white'
                         }`}
                       >
-                        L{lvl} ({pct}%) • {count}
+                        L{lvl} ({pct}%) â€¢ {count}
                       </button>
                     );
                   })}
@@ -438,7 +438,7 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                       <span className="font-semibold text-white">{m.name}</span>
                       <span className="ml-2 text-slate-400">{m.phone}</span>
                     </div>
-                    <span className="font-mono text-indigo-300">{m.coupon_code}</span>
+                    <span className="font-mono text-cyan-300">{m.coupon_code}</span>
                   </div>
                 ))}
                 {activeTreeRows.length === 0 && (
@@ -452,14 +452,14 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
             <form onSubmit={requestPayout} className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
               <h2 className="text-base font-bold text-white">Request Withdrawal</h2>
               <p className="mt-1 text-xs text-slate-400">
-                Minimum withdrawal is ₹{settings.min_withdrawal}.
+                Minimum withdrawal is â‚¹{settings.min_withdrawal}.
               </p>
               <div className="mt-4 space-y-3">
                 <input
                   type="number"
                   required
                   min={settings.min_withdrawal}
-                  placeholder={`Amount (min ₹${settings.min_withdrawal})`}
+                  placeholder={`Amount (min â‚¹${settings.min_withdrawal})`}
                   value={payoutForm.amount}
                   onChange={(e) => setPayoutForm({ ...payoutForm, amount: e.target.value })}
                   className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
@@ -488,7 +488,7 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                   <div className="mt-2 space-y-1.5 text-xs">
                     {payouts.slice(0, 4).map((p) => (
                       <div key={p.id} className="flex justify-between text-slate-400">
-                        <span>₹{Number(p.amount).toLocaleString('en-IN')}</span>
+                        <span>â‚¹{Number(p.amount).toLocaleString('en-IN')}</span>
                         <span className="capitalize text-slate-200">{p.status}</span>
                       </div>
                     ))}
@@ -501,7 +501,7 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
           {/* My Assigned Projects */}
           <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
             <div className="flex items-center gap-2">
-              <FolderKanban className="h-5 w-5 text-indigo-400" />
+              <FolderKanban className="h-5 w-5 text-cyan-400" />
               <h2 className="text-base font-bold text-white">My Projects</h2>
             </div>
             <div className="mt-4 overflow-x-auto">
@@ -519,14 +519,14 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                   {myProjects.map((proj) => (
                     <tr key={proj.id}>
                       <td className="py-2.5 pr-4 font-semibold text-white">{proj.project_title}</td>
-                      <td className="py-2.5 pr-4">₹{Number(proj.project_amount).toLocaleString('en-IN')}</td>
+                      <td className="py-2.5 pr-4">â‚¹{Number(proj.project_amount).toLocaleString('en-IN')}</td>
                       <td className="py-2.5 pr-4 text-cyan-400">
                         {Number(proj.discount_amount) > 0
-                          ? `-₹${Number(proj.discount_amount).toLocaleString('en-IN')}`
-                          : '—'}
+                          ? `-â‚¹${Number(proj.discount_amount).toLocaleString('en-IN')}`
+                          : 'â€”'}
                       </td>
                       <td className="py-2.5 pr-4 font-semibold text-emerald-400">
-                        ₹{Number(proj.final_amount).toLocaleString('en-IN')}
+                        â‚¹{Number(proj.final_amount).toLocaleString('en-IN')}
                       </td>
                       <td className="py-2.5">
                         <span
@@ -571,12 +571,12 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                   {commissions.map((c) => (
                     <tr key={c.id}>
                       <td className="py-2.5 pr-4">
-                        <span className="font-semibold text-white">{c.client_name}</span> — {c.project_title}
+                        <span className="font-semibold text-white">{c.client_name}</span> â€” {c.project_title}
                       </td>
                       <td className="py-2.5 pr-4">Level {c.level}</td>
                       <td className="py-2.5 pr-4">{c.percentage}%</td>
                       <td className="py-2.5 pr-4 font-semibold text-emerald-400">
-                        ₹{Number(c.amount).toLocaleString('en-IN')}
+                        â‚¹{Number(c.amount).toLocaleString('en-IN')}
                       </td>
                       <td className="py-2.5">
                         <span

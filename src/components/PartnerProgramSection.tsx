@@ -53,7 +53,7 @@ export default function PartnerProgramSection({ onNavigate }: Props) {
 
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
           <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
-            <div className="inline-flex rounded-xl bg-indigo-500/15 p-3 text-indigo-400">
+            <div className="inline-flex rounded-xl bg-cyan-500/15 p-3 text-cyan-400">
               <Gift className="h-6 w-6" />
             </div>
             <h3 className="mt-4 text-lg font-bold text-white">
@@ -70,8 +70,8 @@ export default function PartnerProgramSection({ onNavigate }: Props) {
             </div>
             <h3 className="mt-4 text-lg font-bold text-white">3-Level Tree Commission</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              Level 1 Direct: <strong className="text-white">{settings.level1_pct}%</strong> • Level 2 Indirect:{' '}
-              <strong className="text-white">{settings.level2_pct}%</strong> • Level 3 Top:{' '}
+              Level 1 Direct: <strong className="text-white">{settings.level1_pct}%</strong> â€¢ Level 2 Indirect:{' '}
+              <strong className="text-white">{settings.level2_pct}%</strong> â€¢ Level 3 Top:{' '}
               <strong className="text-white">{settings.level3_pct}%</strong>. Released on 100% payment.
             </p>
           </div>
@@ -84,7 +84,7 @@ export default function PartnerProgramSection({ onNavigate }: Props) {
               Easy Wallet Withdrawals
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              Track pending &amp; approved commissions in real time. Withdraw directly to UPI or bank once you reach ₹{settings.min_withdrawal}.
+              Track pending &amp; approved commissions in real time. Withdraw directly to UPI or bank once you reach â‚¹{settings.min_withdrawal}.
             </p>
           </div>
         </div>
@@ -95,7 +95,7 @@ export default function PartnerProgramSection({ onNavigate }: Props) {
             <div className="flex items-center gap-2.5">
               <Calculator className="h-5 w-5 text-cyan-400" />
               <span className="text-sm font-semibold text-white">
-                Partner Earnings Calculator (Project Value: ₹{sampleAmount.toLocaleString('en-IN')})
+                Partner Earnings Calculator (Project Value: â‚¹{sampleAmount.toLocaleString('en-IN')})
               </span>
             </div>
             <input
@@ -106,26 +106,26 @@ export default function PartnerProgramSection({ onNavigate }: Props) {
               step={5000}
               value={sampleAmount}
               onChange={(e) => setSampleAmount(Number(e.target.value))}
-              className="w-full accent-indigo-500 sm:w-64"
+              className="w-full accent-cyan-500 sm:w-64"
             />
           </div>
 
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-xl border border-slate-800 bg-slate-950 p-3.5">
               <p className="text-xs text-slate-400">Client Saves ({settings.discount_pct}%)</p>
-              <p className="mt-1 text-lg font-bold text-cyan-400">₹{clientDiscount.toLocaleString('en-IN')}</p>
+              <p className="mt-1 text-lg font-bold text-cyan-400">â‚¹{clientDiscount.toLocaleString('en-IN')}</p>
             </div>
             <div className="rounded-xl border border-slate-800 bg-slate-950 p-3.5">
               <p className="text-xs text-slate-400">Level 1 Direct ({settings.level1_pct}%)</p>
-              <p className="mt-1 text-lg font-bold text-emerald-400">₹{l1Earn.toLocaleString('en-IN')}</p>
+              <p className="mt-1 text-lg font-bold text-emerald-400">â‚¹{l1Earn.toLocaleString('en-IN')}</p>
             </div>
             <div className="rounded-xl border border-slate-800 bg-slate-950 p-3.5">
               <p className="text-xs text-slate-400">Level 2 ({settings.level2_pct}%)</p>
-              <p className="mt-1 text-lg font-bold text-indigo-400">₹{l2Earn.toLocaleString('en-IN')}</p>
+              <p className="mt-1 text-lg font-bold text-cyan-400">â‚¹{l2Earn.toLocaleString('en-IN')}</p>
             </div>
             <div className="rounded-xl border border-slate-800 bg-slate-950 p-3.5">
               <p className="text-xs text-slate-400">Level 3 ({settings.level3_pct}%)</p>
-              <p className="mt-1 text-lg font-bold text-slate-200">₹{l3Earn.toLocaleString('en-IN')}</p>
+              <p className="mt-1 text-lg font-bold text-slate-200">â‚¹{l3Earn.toLocaleString('en-IN')}</p>
             </div>
           </div>
         </div>
