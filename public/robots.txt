@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://navjivaninfotech.vercel.app/sitemap.xml

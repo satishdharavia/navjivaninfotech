@@ -179,9 +179,9 @@ export default function ContactFooter() {
 
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-slate-800/80 pt-8 text-xs text-slate-400 sm:flex-row">
           <p>
-            Â© {new Date().getFullYear()} {SITE_INFO.brand}. All rights reserved.
+            © {new Date().getFullYear()} {SITE_INFO.brand}. All rights reserved.
           </p>
-          <p>Ahmedabad, India â€¢ Full-Stack, AI &amp; E-Commerce Engineering</p>
+          <p>Ahmedabad, India • Full-Stack, AI &amp; E-Commerce Engineering</p>
         </div>
       </div>
     </footer>

@@ -1,0 +1,24 @@
+# Navjivan Infotech
+
+> Full-Stack Web, AI, Mobile App & E-Commerce Engineering Studio (13.6+ Years Experience), founded by Satish Dharavia in Ahmedabad, Gujarat, India.
+
+## Services
+- [Full-Stack Web Development](https://navjivaninfotech.vercel.app/#services): Custom web applications built with React.js, Next.js, Vue.js, PHP, Laravel, Python, and REST APIs.
+- [WordPress & Custom Plugins](https://navjivaninfotech.vercel.app/#services): Bespoke WordPress themes, WooCommerce architectures, ACF Pro, and WordPress.org plugins.
+- [Shopify & E-Commerce](https://navjivaninfotech.vercel.app/#services): High-converting storefronts, custom Liquid templates, payment gateways, and shipping automation.
+- [Mobile App Development](https://navjivaninfotech.vercel.app/#services): Android APK and iOS apps powered by modern web and Python backends.
+- [AI Integration & Automation](https://navjivaninfotech.vercel.app/#services): OpenAI / ChatGPT API integrations, custom AI assistants, and workflow automation.
+- [Speed & Core Web Vitals](https://navjivaninfotech.vercel.app/#services): Server/page caching, MySQL database cleanup, and CDN optimization for 90+ PageSpeed scores.
+
+## Featured Portfolio
+- [Portfolio Showcase](https://navjivaninfotech.vercel.app/#portfolio): International & Indian projects across Real Estate, E-Commerce, Healthcare, and Corporate sectors.
+- [Open Source WordPress Plugins](https://navjivaninfotech.vercel.app/#opensource): Official plugins published on WordPress.org.
+
+## Partner Program
+- [Navjivan Growth Partner Program](https://navjivaninfotech.vercel.app/#partner-program): 3-level referral & coupon partner portal with instant client discounts and recurring commissions.
+- [Partner Portal Login](https://navjivaninfotech.vercel.app/partner): Register or sign in to manage referral coupon codes and payouts.
+
+## Contact
+- Email: satish.navjivan@gmail.com
+- Phone / WhatsApp: +91-9427771464
+- Location: Ahmedabad, Gujarat, India

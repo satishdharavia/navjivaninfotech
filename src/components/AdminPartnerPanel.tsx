@@ -59,10 +59,10 @@ function TreeNode({
         </div>
         <div className="flex items-center gap-3">
           <span className="text-emerald-400">
-            â‚¹{Number(partner.wallet_balance).toLocaleString('en-IN')}
+            ₹{Number(partner.wallet_balance).toLocaleString('en-IN')}
           </span>
           <span className="text-amber-300">
-            (Pending â‚¹{Number(partner.pending_balance).toLocaleString('en-IN')})
+            (Pending ₹{Number(partner.pending_balance).toLocaleString('en-IN')})
           </span>
           <button
             type="button"
@@ -391,7 +391,7 @@ export default function AdminPartnerPanel() {
             }`}
           >
             {totalMarginCost > 18 && <AlertTriangle className="h-3.5 w-3.5" />}
-            Total Cost: {totalMarginCost.toFixed(2)}% (Recommended â‰¤ 18%)
+            Total Cost: {totalMarginCost.toFixed(2)}% (Recommended ≤ 18%)
           </span>
         </div>
 
@@ -401,7 +401,7 @@ export default function AdminPartnerPanel() {
             { key: 'level1_pct', label: 'Level 1 Direct (%)' },
             { key: 'level2_pct', label: 'Level 2 Indirect (%)' },
             { key: 'level3_pct', label: 'Level 3 Top (%)' },
-            { key: 'min_withdrawal', label: 'Min Payout (â‚¹)' },
+            { key: 'min_withdrawal', label: 'Min Payout (₹)' },
           ].map((f) => (
             <div key={f.key}>
               <label htmlFor={`set-${f.key}`} className="mb-1.5 block text-xs font-medium text-slate-300">
@@ -591,7 +591,7 @@ export default function AdminPartnerPanel() {
                       {p.upline_name ? `${p.upline_name} (${p.upline_code})` : 'Top Level'}
                     </td>
                     <td className="py-2.5 pr-4 text-emerald-400">
-                      â‚¹{Number(p.wallet_balance).toLocaleString('en-IN')}
+                      ₹{Number(p.wallet_balance).toLocaleString('en-IN')}
                     </td>
                     <td className="py-2.5">
                       <div className="flex gap-2">
@@ -662,7 +662,7 @@ export default function AdminPartnerPanel() {
             <option value="">-- Choose Client from Partners List (or type below) --</option>
             {partners.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.name} ({p.phone}){p.upline_code ? ` â€” Referred by ${p.upline_code}` : ''}
+                {p.name} ({p.phone}){p.upline_code ? ` — Referred by ${p.upline_code}` : ''}
               </option>
             ))}
           </select>
@@ -697,7 +697,7 @@ export default function AdminPartnerPanel() {
             type="number"
             required
             min="1"
-            placeholder="Amount (â‚¹) *"
+            placeholder="Amount (₹) *"
             value={newRef.project_amount}
             onChange={(e) => setNewRef({ ...newRef, project_amount: e.target.value })}
             className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
@@ -763,11 +763,11 @@ export default function AdminPartnerPanel() {
                       </span>
                     )}
                   </td>
-                  <td className="py-3 pr-4 font-mono text-cyan-300">{r.coupon_used || 'â€”'}</td>
+                  <td className="py-3 pr-4 font-mono text-cyan-300">{r.coupon_used || '—'}</td>
                   <td className="py-3 pr-4">
-                    â‚¹{Number(r.final_amount).toLocaleString('en-IN')}{' '}
+                    ₹{Number(r.final_amount).toLocaleString('en-IN')}{' '}
                     {Number(r.discount_amount) > 0 && (
-                      <span className="text-emerald-400">(-â‚¹{Number(r.discount_amount).toLocaleString('en-IN')})</span>
+                      <span className="text-emerald-400">(-₹{Number(r.discount_amount).toLocaleString('en-IN')})</span>
                     )}
                   </td>
                   <td className="py-3 pr-4">
@@ -854,7 +854,7 @@ export default function AdminPartnerPanel() {
                     {p.partner_name} ({p.partner_phone})
                   </td>
                   <td className="py-3 pr-4 font-semibold text-emerald-400">
-                    â‚¹{Number(p.amount).toLocaleString('en-IN')}
+                    ₹{Number(p.amount).toLocaleString('en-IN')}
                   </td>
                   <td className="py-3 pr-4">{p.upi_or_bank}</td>
                   <td className="py-3 pr-4">{p.status}</td>

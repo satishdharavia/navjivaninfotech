@@ -88,7 +88,7 @@ export function HeroAICharacter() {
 
       <div className="animate-float-delayed absolute bottom-2 left-4 z-20 flex items-center gap-2 rounded-xl border border-cyan-500/40 bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-cyan-200 shadow-lg backdrop-blur-md transition hover:scale-105">
         <Globe className="h-4 w-4 text-cyan-400" />
-        CA â€¢ AU â€¢ IN Projects
+        CA • AU • IN Projects
       </div>
     </div>
   );

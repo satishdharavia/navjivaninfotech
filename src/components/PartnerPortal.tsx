@@ -374,9 +374,9 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                 Approved Wallet
               </div>
               <p className="mt-2 text-2xl font-bold text-emerald-400">
-                â‚¹{Number(user.wallet_balance).toLocaleString('en-IN')}
+                ₹{Number(user.wallet_balance).toLocaleString('en-IN')}
               </p>
-              <p className="mt-1 text-[11px] text-slate-400">Min payout: â‚¹{settings.min_withdrawal}</p>
+              <p className="mt-1 text-[11px] text-slate-400">Min payout: ₹{settings.min_withdrawal}</p>
             </div>
 
             <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
@@ -385,7 +385,7 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                 Pending Balance
               </div>
               <p className="mt-2 text-2xl font-bold text-amber-300">
-                â‚¹{Number(user.pending_balance).toLocaleString('en-IN')}
+                ₹{Number(user.pending_balance).toLocaleString('en-IN')}
               </p>
               <p className="mt-1 text-[11px] text-slate-400">Approved after 100% client payment</p>
             </div>
@@ -424,7 +424,7 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                             : 'bg-slate-950 text-slate-400 hover:text-white'
                         }`}
                       >
-                        L{lvl} ({pct}%) â€¢ {count}
+                        L{lvl} ({pct}%) • {count}
                       </button>
                     );
                   })}
@@ -452,14 +452,14 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
             <form onSubmit={requestPayout} className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
               <h2 className="text-base font-bold text-white">Request Withdrawal</h2>
               <p className="mt-1 text-xs text-slate-400">
-                Minimum withdrawal is â‚¹{settings.min_withdrawal}.
+                Minimum withdrawal is ₹{settings.min_withdrawal}.
               </p>
               <div className="mt-4 space-y-3">
                 <input
                   type="number"
                   required
                   min={settings.min_withdrawal}
-                  placeholder={`Amount (min â‚¹${settings.min_withdrawal})`}
+                  placeholder={`Amount (min ₹${settings.min_withdrawal})`}
                   value={payoutForm.amount}
                   onChange={(e) => setPayoutForm({ ...payoutForm, amount: e.target.value })}
                   className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
@@ -488,7 +488,7 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                   <div className="mt-2 space-y-1.5 text-xs">
                     {payouts.slice(0, 4).map((p) => (
                       <div key={p.id} className="flex justify-between text-slate-400">
-                        <span>â‚¹{Number(p.amount).toLocaleString('en-IN')}</span>
+                        <span>₹{Number(p.amount).toLocaleString('en-IN')}</span>
                         <span className="capitalize text-slate-200">{p.status}</span>
                       </div>
                     ))}
@@ -519,14 +519,14 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                   {myProjects.map((proj) => (
                     <tr key={proj.id}>
                       <td className="py-2.5 pr-4 font-semibold text-white">{proj.project_title}</td>
-                      <td className="py-2.5 pr-4">â‚¹{Number(proj.project_amount).toLocaleString('en-IN')}</td>
+                      <td className="py-2.5 pr-4">₹{Number(proj.project_amount).toLocaleString('en-IN')}</td>
                       <td className="py-2.5 pr-4 text-cyan-400">
                         {Number(proj.discount_amount) > 0
-                          ? `-â‚¹${Number(proj.discount_amount).toLocaleString('en-IN')}`
-                          : 'â€”'}
+                          ? `-₹${Number(proj.discount_amount).toLocaleString('en-IN')}`
+                          : '—'}
                       </td>
                       <td className="py-2.5 pr-4 font-semibold text-emerald-400">
-                        â‚¹{Number(proj.final_amount).toLocaleString('en-IN')}
+                        ₹{Number(proj.final_amount).toLocaleString('en-IN')}
                       </td>
                       <td className="py-2.5">
                         <span
@@ -571,12 +571,12 @@ export default function PartnerPortal({ initialTab = 'partner', onNavigate }: Pr
                   {commissions.map((c) => (
                     <tr key={c.id}>
                       <td className="py-2.5 pr-4">
-                        <span className="font-semibold text-white">{c.client_name}</span> â€” {c.project_title}
+                        <span className="font-semibold text-white">{c.client_name}</span> — {c.project_title}
                       </td>
                       <td className="py-2.5 pr-4">Level {c.level}</td>
                       <td className="py-2.5 pr-4">{c.percentage}%</td>
                       <td className="py-2.5 pr-4 font-semibold text-emerald-400">
-                        â‚¹{Number(c.amount).toLocaleString('en-IN')}
+                        ₹{Number(c.amount).toLocaleString('en-IN')}
                       </td>
                       <td className="py-2.5">
                         <span
