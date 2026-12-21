@@ -18,6 +18,14 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
+  useEffect(() => {
+    fetch('/api/analytics', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path }),
+    }).catch(() => {});
+  }, [path]);
+
   const navigate = (nextPath: string) => {
     if (nextPath !== window.location.pathname) {
       window.history.pushState({}, '', nextPath);

@@ -11,6 +11,8 @@ import {
   GitFork,
   X,
   Loader2,
+  BarChart3,
+  RefreshCw,
 } from 'lucide-react';
 import { apiFetch, type ProgramSettings } from '../lib/partnerApi';
 
@@ -108,6 +110,15 @@ export default function AdminPartnerPanel() {
   const [referrals, setReferrals] = useState<any[]>([]);
   const [partners, setPartners] = useState<PartnerRow[]>([]);
   const [payouts, setPayouts] = useState<any[]>([]);
+  const [analytics, setAnalytics] = useState<{
+    summary: { totalVisits: number; todayVisits: number; uniqueIpsTotal: number; uniqueIpsToday: number };
+    dailyReport: { date: string; visits: number; unique_ips: number }[];
+    ipReport: { ip_address: string; visits: number; today_visits: number; last_visit: string; pages: string }[];
+  }>({
+    summary: { totalVisits: 0, todayVisits: 0, uniqueIpsTotal: 0, uniqueIpsToday: 0 },
+    dailyReport: [],
+    ipReport: [],
+  });
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
   const [saving, setSaving] = useState(false);
@@ -141,11 +152,12 @@ export default function AdminPartnerPanel() {
 
   const loadAll = async () => {
     try {
-      const [sRes, rRes, ptRes, pRes] = await Promise.all([
+      const [sRes, rRes, ptRes, pRes, aRes] = await Promise.all([
         apiFetch<{ settings: ProgramSettings }>('/api/admin-settings'),
         apiFetch<{ referrals: any[] }>('/api/admin-referrals'),
         apiFetch<{ partners: PartnerRow[] }>('/api/admin-partners'),
         apiFetch<{ payouts: any[] }>('/api/admin-payouts'),
+        apiFetch<typeof analytics>('/api/analytics'),
       ]);
       if (sRes.settings) {
         setSettings({
@@ -160,6 +172,7 @@ export default function AdminPartnerPanel() {
       setReferrals(rRes.referrals || []);
       setPartners(ptRes.partners || []);
       setPayouts(pRes.payouts || []);
+      if (aRes?.summary) setAnalytics(aRes);
     } catch (e: any) {
       setErr(e.message);
     }
@@ -827,6 +840,109 @@ export default function AdminPartnerPanel() {
               )}
             </tbody>
           </table>
+        </div>
+      </div>
+
+      {/* Visitor & Daily IP Report */}
+      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <BarChart3 className="h-5 w-5 text-cyan-400" />
+            <h2 className="text-lg font-bold text-white">Site Visits &amp; Daily IP Report</h2>
+          </div>
+          <button
+            type="button"
+            onClick={loadAll}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            Refresh
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
+            <p className="text-xs text-slate-400">Total Page Opens</p>
+            <p className="mt-1 text-2xl font-bold text-cyan-400">{analytics.summary.totalVisits}</p>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
+            <p className="text-xs text-slate-400">Today&apos;s Opens</p>
+            <p className="mt-1 text-2xl font-bold text-emerald-400">{analytics.summary.todayVisits}</p>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
+            <p className="text-xs text-slate-400">Unique IPs (Total)</p>
+            <p className="mt-1 text-2xl font-bold text-white">{analytics.summary.uniqueIpsTotal}</p>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
+            <p className="text-xs text-slate-400">Unique IPs (Today)</p>
+            <p className="mt-1 text-2xl font-bold text-amber-300">{analytics.summary.uniqueIpsToday}</p>
+          </div>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div>
+            <h3 className="mb-3 text-sm font-bold text-white">Daily Report (Last 30 Days)</h3>
+            <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead className="border-b border-slate-800 text-slate-400">
+                  <tr>
+                    <th className="py-2 pr-4">Date</th>
+                    <th className="py-2 pr-4">Opens</th>
+                    <th className="py-2">Unique IPs</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/70">
+                  {analytics.dailyReport.map((d) => (
+                    <tr key={d.date}>
+                      <td className="py-2 pr-4 font-mono text-white">{d.date}</td>
+                      <td className="py-2 pr-4 font-semibold text-emerald-400">{d.visits}</td>
+                      <td className="py-2 text-cyan-300">{d.unique_ips}</td>
+                    </tr>
+                  ))}
+                  {analytics.dailyReport.length === 0 && (
+                    <tr>
+                      <td colSpan={3} className="py-4 text-center text-slate-500">
+                        No visits recorded yet.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="mb-3 text-sm font-bold text-white">IP-Wise Open Count</h3>
+            <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead className="border-b border-slate-800 text-slate-400">
+                  <tr>
+                    <th className="py-2 pr-3">IP Address</th>
+                    <th className="py-2 pr-3">Total Opens</th>
+                    <th className="py-2 pr-3">Today</th>
+                    <th className="py-2">Pages</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/70">
+                  {analytics.ipReport.map((row) => (
+                    <tr key={row.ip_address}>
+                      <td className="py-2 pr-3 font-mono text-white">{row.ip_address}</td>
+                      <td className="py-2 pr-3 font-semibold text-emerald-400">{row.visits}</td>
+                      <td className="py-2 pr-3 text-cyan-300">{row.today_visits}</td>
+                      <td className="py-2 text-slate-400">{row.pages}</td>
+                    </tr>
+                  ))}
+                  {analytics.ipReport.length === 0 && (
+                    <tr>
+                      <td colSpan={4} className="py-4 text-center text-slate-500">
+                        No IP visits recorded yet.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
 

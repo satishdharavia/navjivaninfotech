@@ -74,3 +74,14 @@ CREATE TABLE IF NOT EXISTS payout_requests (
   processed_at TIMESTAMP NULL,
   CONSTRAINT fk_payouts_partner FOREIGN KEY (partner_id) REFERENCES partners(id) ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS page_visits (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  ip_address VARCHAR(64) NOT NULL,
+  page_path VARCHAR(255) NOT NULL DEFAULT '/',
+  user_agent VARCHAR(255) NULL,
+  visit_date DATE NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_visits_date (visit_date),
+  INDEX idx_visits_ip (ip_address)
+);
